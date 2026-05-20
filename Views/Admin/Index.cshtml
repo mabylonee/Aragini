@@ -1,0 +1,701 @@
+@model AppLivraison.ViewModels.AdminDashboardViewModel
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Dashboard Admin";
+    var labelsJson = JsonSerializer.Serialize(Model.LabelsJours);
+    var livParJJson = JsonSerializer.Serialize(Model.LivraisonsParJour);
+    var insParJJson = JsonSerializer.Serialize(Model.InscriptionsParJour);
+    var typesLabels = JsonSerializer.Serialize(Model.LivraisonsParType.Keys.ToList());
+    var typesValues = JsonSerializer.Serialize(Model.LivraisonsParType.Values.ToList());
+}
+
+<style>
+    .admin-wrap {
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+        gap: .75rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 1rem 1.25rem;
+        box-shadow: 0 1px 8px rgba(0,0,0,.06);
+        border-left: 3px solid #e2e8f0;
+    }
+
+        .stat-card.orange {
+            border-color: #E8500A;
+        }
+
+        .stat-card.green {
+            border-color: #16a34a;
+        }
+
+        .stat-card.blue {
+            border-color: #2563eb;
+        }
+
+        .stat-card.red {
+            border-color: #dc2626;
+        }
+
+        .stat-card.purple {
+            border-color: #7c3aed;
+        }
+
+    .stat-num {
+        font-size: 1.75rem;
+        font-weight: 800;
+        line-height: 1;
+        margin-bottom: .2rem;
+    }
+
+    .stat-label {
+        font-size: .72rem;
+        color: #888;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+    }
+
+    /* ── Charts ── */
+    .charts-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .charts-grid-3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .chart-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 1.25rem;
+        box-shadow: 0 1px 8px rgba(0,0,0,.06);
+    }
+
+        .chart-card h6 {
+            font-size: .8rem;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            margin-bottom: 1rem;
+        }
+
+    .chart-wrap {
+        position: relative;
+    }
+
+    /* ── Top livreurs ── */
+    .top-row {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        padding: .5rem 0;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+        .top-row:last-child {
+            border-bottom: none;
+        }
+
+    .top-rank {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: #f1f5f9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: .7rem;
+        font-weight: 700;
+        color: #64748b;
+        flex-shrink: 0;
+    }
+
+        .top-rank.gold {
+            background: #fef9c3;
+            color: #b45309;
+        }
+
+        .top-rank.silver {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .top-rank.bronze {
+            background: #ffedd5;
+            color: #9a3412;
+        }
+
+    .top-bar-wrap {
+        flex: 1;
+    }
+
+    .top-name {
+        font-size: .8rem;
+        font-weight: 600;
+        color: #0f172a;
+        margin-bottom: .2rem;
+    }
+
+    .top-bar-bg {
+        height: 5px;
+        background: #f1f5f9;
+        border-radius: 99px;
+        overflow: hidden;
+    }
+
+    .top-bar-fill {
+        height: 100%;
+        background: #E8500A;
+        border-radius: 99px;
+    }
+
+    .top-stat {
+        font-size: .72rem;
+        color: #64748b;
+        text-align: right;
+        flex-shrink: 0;
+    }
+
+    /* ── Sections ── */
+    .section-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 1px 8px rgba(0,0,0,.06);
+        margin-bottom: 1.5rem;
+        overflow: hidden;
+    }
+
+    .tabs {
+        display: flex;
+        gap: .25rem;
+        padding: .75rem 1.25rem 0;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .tab-btn {
+        padding: .45rem .9rem;
+        border: none;
+        background: none;
+        cursor: pointer;
+        font-size: .82rem;
+        font-weight: 600;
+        color: #64748b;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+        transition: all .15s;
+    }
+
+        .tab-btn.active {
+            color: #E8500A;
+            border-bottom-color: #E8500A;
+        }
+
+    .tab-panel {
+        display: none;
+    }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: .82rem;
+    }
+
+        .admin-table th {
+            padding: .65rem 1rem;
+            background: #f8fafc;
+            color: #64748b;
+            font-weight: 600;
+            font-size: .72rem;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        .admin-table td {
+            padding: .65rem 1rem;
+            border-bottom: 1px solid #f8fafc;
+            vertical-align: middle;
+        }
+
+        .admin-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .admin-table tr:hover td {
+            background: #fafafa;
+        }
+
+    .status-badge {
+        padding: .15rem .55rem;
+        border-radius: 99px;
+        font-size: .68rem;
+        font-weight: 600;
+    }
+
+    .badge-disponible {
+        background: #dcfce7;
+        color: #16a34a;
+    }
+
+    .badge-occupe {
+        background: #fef9c3;
+        color: #b45309;
+    }
+
+    .badge-horsLigne {
+        background: #f1f5f9;
+        color: #64748b;
+    }
+
+    .badge-enAttente {
+        background: #f1f5f9;
+        color: #64748b;
+    }
+
+    .badge-enCours {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    .badge-livree {
+        background: #dcfce7;
+        color: #16a34a;
+    }
+
+    .badge-annulee {
+        background: #fee2e2;
+        color: #dc2626;
+    }
+
+    .badge-acceptee {
+        background: #e0f2fe;
+        color: #0369a1;
+    }
+
+    .btn-action {
+        padding: .2rem .55rem;
+        font-size: .72rem;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+        .btn-action:hover {
+            opacity: .8;
+        }
+
+    .btn-verify {
+        background: #16a34a;
+        color: #fff;
+    }
+
+    .btn-disable {
+        background: #f59e0b;
+        color: #fff;
+    }
+
+    .btn-enable {
+        background: #2563eb;
+        color: #fff;
+    }
+
+    .btn-cancel {
+        background: #ef4444;
+        color: #fff;
+    }
+
+    .btn-delete {
+        background: #dc2626;
+        color: #fff;
+    }
+
+    .alert-badge {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #dc2626;
+        padding: .25rem .75rem;
+        border-radius: 99px;
+        font-size: .75rem;
+        font-weight: 700;
+    }
+
+    @@media (max-width: 900px) {
+        .charts-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .charts-grid-3 {
+            grid-template-columns: 1fr;
+        }
+
+        .stat-grid {
+            grid-template-columns: repeat(2,1fr);
+        }
+    }
+</style>
+
+<div class="admin-wrap">
+
+    <div class="d-flex justify-content-between align-items-center mb-3 mt-1">
+        <div>
+            <h4 class="fw-bold mb-0">Dashboard Admin</h4>
+            <small class="text-muted">Arenjini — Panneau de contrôle</small>
+        </div>
+        @if (Model.LivreursNonVerifies > 0)
+        {
+            <span class="alert-badge">⚠️ @Model.LivreursNonVerifies à vérifier</span>
+        }
+    </div>
+
+    @if (TempData["Succes"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show py-2">
+            @TempData["Succes"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+   @*  {{-- Stats --}} *@
+    <div class="stat-grid">
+        <div class="stat-card orange">
+            <div class="stat-num" style="color:#E8500A">@Model.TotalLivreurs</div>
+            <div class="stat-label">Livreurs</div>
+        </div>
+        <div class="stat-card green">
+            <div class="stat-num" style="color:#16a34a">@Model.LivreursDisponibles</div>
+            <div class="stat-label">Disponibles</div>
+        </div>
+        <div class="stat-card red">
+            <div class="stat-num" style="color:#dc2626">@Model.LivreursNonVerifies</div>
+            <div class="stat-label">Non vérifiés</div>
+        </div>
+        <div class="stat-card blue">
+            <div class="stat-num" style="color:#2563eb">@Model.TotalUtilisateurs</div>
+            <div class="stat-label">Clients</div>
+        </div>
+        <div class="stat-card purple">
+            <div class="stat-num" style="color:#7c3aed">@Model.TotalLivraisons</div>
+            <div class="stat-label">Livraisons</div>
+        </div>
+        <div class="stat-card green">
+            <div class="stat-num" style="color:#16a34a">@Model.LivraisonsLivrees</div>
+            <div class="stat-label">Livrées</div>
+        </div>
+        <div class="stat-card blue">
+            <div class="stat-num" style="color:#1d4ed8">@Model.LivraisonsEnCours</div>
+            <div class="stat-label">En cours</div>
+        </div>
+        <div class="stat-card red">
+            <div class="stat-num" style="color:#dc2626">@Model.LivraisonsAnnulees</div>
+            <div class="stat-label">Annulées</div>
+        </div>
+    </div>
+
+   @*  {{-- Graphiques ligne + doughnut --}} *@
+    <div class="charts-grid">
+        <div class="chart-card">
+            <h6>Activité — 7 derniers jours</h6>
+            <div class="chart-wrap" style="height:220px">
+                <canvas id="chartActivite"></canvas>
+            </div>
+        </div>
+        <div class="chart-card">
+            <h6>Statuts des livraisons</h6>
+            <div class="chart-wrap" style="height:220px">
+                <canvas id="chartStatuts"></canvas>
+            </div>
+        </div>
+    </div>
+
+    @* {{-- Types + Top livreurs --}} *@
+    <div class="charts-grid-3">
+        <div class="chart-card" style="grid-column: span 2">
+            <h6>Types de livraison</h6>
+            <div class="chart-wrap" style="height:180px">
+                <canvas id="chartTypes"></canvas>
+            </div>
+        </div>
+        <div class="chart-card">
+            <h6>Top livreurs</h6>
+            @{
+                var maxLiv = Model.TopLivreurs.Any() ? Model.TopLivreurs.Max(t => t.NombreLivraisons) : 1;
+                var rankClasses = new[] { "gold", "silver", "bronze", "", "" };
+            }
+            @for (int i = 0; i < Model.TopLivreurs.Count; i++)
+            {
+                var t = Model.TopLivreurs[i];
+                var pct = maxLiv > 0 ? (t.NombreLivraisons * 100 / maxLiv) : 0;
+                <div class="top-row">
+                    <div class="top-rank @(i<rankClasses.Length? rankClasses[i] : "")">@(i + 1)</div>
+                    <div class="top-bar-wrap">
+                        <div class="top-name">@t.NomComplet</div>
+                        <div class="top-bar-bg">
+                            <div class="top-bar-fill" style="width:@pct%"></div>
+                        </div>
+                    </div>
+                    <div class="top-stat">
+                        @t.NombreLivraisons liv.<br />
+                        <span style="color:#f59e0b">
+                            @for (int s = 1; s <= 5; s++)
+                            {
+                                @(s <= t.NoteMoyenne ? "★" : "☆")
+                            }
+                        </span>
+                    </div>
+                </div>
+            }
+            @if (!Model.TopLivreurs.Any())
+            {
+                <p class="text-muted small">Aucune donnée.</p>
+            }
+        </div>
+    </div>
+
+   @*  {{-- Tables avec onglets --}} *@
+    <div class="section-card">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('livreurs', event)">🛵 Livreurs (@Model.TotalLivreurs)</button>
+            <button class="tab-btn" onclick="showTab('clients', event)">👤 Clients (@Model.TotalUtilisateurs)</button>
+            <button class="tab-btn" onclick="showTab('livraisons', event)">📦 Livraisons (@Model.TotalLivraisons)</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-livreurs">
+            <div style="overflow-x:auto">
+                <table class="admin-table">
+                    <thead><tr><th>#</th><th>Nom</th><th>Email</th><th>Ville</th><th>Véhicule</th><th>Statut</th><th>Note</th><th>Livraisons</th><th>Vérifié</th><th>Actions</th></tr></thead>
+                    <tbody>
+                        @foreach (var l in Model.Livreurs)
+                        {
+                            <tr>
+                                <td class="text-muted">@l.Id</td>
+                                <td><strong>@l.NomComplet</strong><br /><small class="text-muted">@l.DateInscription.ToString("dd/MM/yy")</small></td>
+                                <td>@l.Email</td>
+                                <td>@l.Ville</td>
+                                <td>@l.TypeVehicule</td>
+                                <td><span class="status-badge @(l.Statut == AppLivraison.Models.StatutLivreur.EnLigne ? "badge-disponible" : l.Statut == AppLivraison.Models.StatutLivreur.HorsLigne ? "badge-occupe" : "badge-horsLigne")">@l.Statut</span></td>
+                                <td style="color:#f59e0b">@l.NoteMoyenne.ToString("0.0")★</td>
+                                <td>@l.NombreLivraisons</td>
+                                <td><span class="status-badge @(l.EstVerifie ? "badge-livree" : "badge-annulee")">@(l.EstVerifie ? "✔ Oui" : "✗ Non")</span></td>
+                                <td>
+                                    <div class="d-flex gap-1 flex-wrap">
+                                        @if (!l.EstVerifie)
+                                        {
+                                            <form asp-action="VerifierLivreur" asp-route-id="@l.Id" method="post">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn-action btn-verify">✔ Vérifier</button>
+                                            </form>
+                                        }
+                                        <form asp-action="DesactiverLivreur" asp-route-id="@l.Id" method="post" onsubmit="return confirm('Confirmer ?')">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn-action @(l.EstActif ? "btn-disable" : "btn-enable")">@(l.EstActif ? "⏸" : "▶")</button>
+                                        </form>
+                                        <form asp-action="SupprimerLivreur" asp-route-id="@l.Id" method="post" onsubmit="return confirm('Supprimer définitivement ?')">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn-action btn-delete">🗑</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="tab-panel" id="tab-clients">
+            <div style="overflow-x:auto">
+                <table class="admin-table">
+                    <thead><tr><th>#</th><th>Nom</th><th>Email</th><th>Ville</th><th>Livraisons</th><th>Inscrit le</th><th>Statut</th><th>Actions</th></tr></thead>
+                    <tbody>
+                        @foreach (var u in Model.Utilisateurs)
+                        {
+                            <tr>
+                                <td class="text-muted">@u.Id</td>
+                                <td><strong>@u.NomComplet</strong></td>
+                                <td>@u.Email</td>
+                                <td>@u.Ville</td>
+                                <td>@u.NombreLivraisons</td>
+                                <td>@u.DateInscription.ToString("dd/MM/yy")</td>
+                                <td><span class="status-badge @(u.EstActif ? "badge-livree" : "badge-horsLigne")">@(u.EstActif ? "Actif" : "Inactif")</span></td>
+                                <td>
+                                    <form asp-action="DesactiverUtilisateur" asp-route-id="@u.Id" method="post" onsubmit="return confirm('Confirmer ?')">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn-action @(u.EstActif ? "btn-disable" : "btn-enable")">@(u.EstActif ? "⏸ Désactiver" : "▶ Réactiver")</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="tab-panel" id="tab-livraisons">
+            <div style="overflow-x:auto">
+                <table class="admin-table">
+                    <thead><tr><th>#</th><th>Trajet</th><th>Client</th><th>Livreur</th><th>Type</th><th>Paiement</th><th>Statut</th><th>Date</th><th>Actions</th></tr></thead>
+                    <tbody>
+                        @foreach (var l in Model.Livraisons)
+                        {
+                            <tr>
+                                <td class="text-muted">@l.Id</td>
+                                <td><small><span style="color:#dc2626">@l.AdresseDepart</span> → <span style="color:#16a34a">@l.AdresseArrivee</span></small></td>
+                                <td>@l.NomClient</td>
+                                <td>@(l.NomLivreur ?? "—")</td>
+                                <td>@l.Type</td>
+                                <td>@l.ModePaiement</td>
+                                <td>
+                                    <span class="status-badge @(l.Statut == AppLivraison.Models.StatutLivraison.Livree ? "badge-livree" : l.Statut == AppLivraison.Models.StatutLivraison.EnCours ? "badge-enCours" : l.Statut == AppLivraison.Models.StatutLivraison.Acceptee ? "badge-acceptee" : l.Statut == AppLivraison.Models.StatutLivraison.Annulee ? "badge-annulee" : "badge-enAttente")">
+                                        @l.Statut
+                                    </span>
+                                </td>
+                                <td>@l.DateDemande.ToString("dd/MM HH:mm")</td>
+                                <td>
+                                    @if (l.Statut != AppLivraison.Models.StatutLivraison.Livree && l.Statut != AppLivraison.Models.StatutLivraison.Annulee)
+                                    {
+                                        <form asp-action="AnnulerLivraison" asp-route-id="@l.Id" method="post" onsubmit="return confirm('Annuler ?')">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn-action btn-cancel">✗ Annuler</button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+        // ── Onglets ──────────────────────────────────────────────────────────────
+        function showTab(name, event) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('tab-' + name).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // ── Données depuis le serveur ─────────────────────────────────────────────
+        const labelsJours   = @Html.Raw(labelsJson);
+        const livParJour    = @Html.Raw(livParJJson);
+        const insParJour    = @Html.Raw(insParJJson);
+        const typesLabels   = @Html.Raw(typesLabels);
+        const typesValues   = @Html.Raw(typesValues);
+
+        const opts = { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { font: { size: 11 }, boxWidth: 12 } } } };
+
+        // ── 1. Courbe activité (ligne) ────────────────────────────────────────────
+        new Chart(document.getElementById('chartActivite'), {
+            type: 'line',
+            data: {
+                labels: labelsJours,
+                datasets: [
+                    {
+                        label: 'Livraisons',
+                        data: livParJour,
+                        borderColor: '#E8500A',
+                        backgroundColor: 'rgba(232,80,10,.08)',
+                        borderWidth: 2,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#E8500A',
+                        fill: true,
+                        tension: .4
+                    },
+                    {
+                        label: 'Nouvelles inscriptions',
+                        data: insParJour,
+                        borderColor: '#2563eb',
+                        backgroundColor: 'rgba(37,99,235,.06)',
+                        borderWidth: 2,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#2563eb',
+                        fill: true,
+                        tension: .4
+                    }
+                ]
+            },
+            options: {
+                ...opts,
+                scales: {
+                    y: { beginAtZero: true, ticks: { stepSize: 1, font: { size: 11 } }, grid: { color: '#f1f5f9' } },
+                    x: { ticks: { font: { size: 11 } }, grid: { display: false } }
+                }
+            }
+        });
+
+        // ── 2. Doughnut statuts ───────────────────────────────────────────────────
+        new Chart(document.getElementById('chartStatuts'), {
+            type: 'doughnut',
+            data: {
+                labels: ['En attente', 'Acceptées', 'En cours', 'Livrées', 'Annulées'],
+                datasets: [{
+                    data: [
+                        @Model.LivraisonsEnAttente,
+                        @Model.LivraisonsAcceptees,
+                        @Model.LivraisonsEnCours,
+                        @Model.LivraisonsLivrees,
+                        @Model.LivraisonsAnnulees
+                    ],
+                    backgroundColor: ['#94a3b8','#38bdf8','#3b82f6','#22c55e','#ef4444'],
+                    borderWidth: 0,
+                    hoverOffset: 6
+                }]
+            },
+            options: {
+                ...opts,
+                cutout: '65%',
+                plugins: { legend: { position: 'bottom', labels: { font: { size: 10 }, boxWidth: 10, padding: 8 } } }
+            }
+        });
+
+        // ── 3. Barres types de livraison ──────────────────────────────────────────
+        new Chart(document.getElementById('chartTypes'), {
+            type: 'bar',
+            data: {
+                labels: typesLabels,
+                datasets: [{
+                    label: 'Livraisons',
+                    data: typesValues,
+                    backgroundColor: ['#E8500A','#2563eb','#16a34a','#7c3aed','#f59e0b'],
+                    borderRadius: 6,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                ...opts,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, ticks: { stepSize: 1, font: { size: 11 } }, grid: { color: '#f1f5f9' } },
+                    x: { ticks: { font: { size: 11 } }, grid: { display: false } }
+                }
+            }
+        });
+    </script>
+}

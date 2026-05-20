@@ -1,0 +1,366 @@
+@model AppLivraison.ViewModels.FiltreLivreurViewModel
+@{
+    ViewData["Title"] = "Livreurs disponibles";
+}
+
+<style>
+    .livreur-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* correction pour symétrie */
+        gap: 1.25rem;
+        margin-top: 1.5rem;
+    }
+
+    .livreur-card {
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 2px 16px rgba(0,0,0,.07);
+        transition: transform .2s, box-shadow .2s;
+        border: 1px solid #f1f5f9;
+        display: flex; /* pour que le corps prenne toute la hauteur */
+        flex-direction: column;
+        height: 100%; /* cartes toutes de même hauteur */
+    }
+
+        .livreur-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(0,0,0,.12);
+        }
+
+    .card-photo {
+        position: relative;
+        height: 160px;
+        background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+        .card-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-photo .avatar-initiales {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #E8500A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+    .statut-pill {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        padding: .25rem .75rem;
+        border-radius: 99px;
+        font-size: .72rem;
+        font-weight: 700;
+    }
+
+        .statut-pill.disponible {
+            background: rgba(22,163,74,.9);
+            color: #fff;
+        }
+
+        .statut-pill.occupe {
+            background: rgba(217,119,6,.9);
+            color: #fff;
+        }
+
+        .statut-pill.horsligne {
+            background: rgba(100,116,139,.8);
+            color: #fff;
+        }
+
+    .badge-verifie {
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        background: rgba(37,99,235,.9);
+        color: #fff;
+        font-size: .65rem;
+        padding: .2rem .5rem;
+        border-radius: 6px;
+    }
+
+    .card-body-custom {
+        padding: 1.1rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        height: 100%; /* prend toute la hauteur */
+    }
+
+    .card-nom {
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin-bottom: .15rem;
+        color: #0f172a;
+    }
+
+    .card-zone {
+        font-size: .8rem;
+        color: #64748b;
+        margin-bottom: .75rem;
+        display: flex;
+        align-items: center;
+        gap: .3rem;
+    }
+
+    .card-infos {
+        display: flex;
+        gap: .5rem;
+        flex-wrap: wrap;
+        margin-bottom: .75rem;
+    }
+
+    .info-pill {
+        background: #f1f5f9;
+        color: #475569;
+        font-size: .75rem;
+        font-weight: 500;
+        padding: .2rem .6rem;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        gap: .3rem;
+    }
+
+    .card-note {
+        display: flex;
+        align-items: center;
+        gap: .4rem;
+        margin-bottom: 1rem;
+        font-size: .82rem;
+    }
+
+    .card-actions {
+        display: flex;
+        gap: .5rem;
+        margin-top: auto; /* pousse les boutons en bas pour aligner toutes les cards */
+    }
+
+    .btn-profil {
+        flex: 1;
+        padding: .5rem;
+        border: 1px solid #e2e8f0;
+        background: #fff;
+        border-radius: 8px;
+        font-size: .8rem;
+        font-weight: 600;
+        text-align: center;
+        text-decoration: none;
+        transition: all .15s;
+    }
+
+        .btn-profil:hover {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+    .btn-whatsapp {
+        padding: .5rem .75rem;
+        background: #16a34a;
+        border: none;
+        border-radius: 8px;
+        color: #fff;
+        font-size: .8rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: .3rem;
+        transition: background .15s;
+    }
+
+        .btn-whatsapp:hover {
+            background: #15803d;
+            color: #fff;
+        }
+
+    .btn-commander {
+        flex: 1;
+        padding: .5rem;
+        background: #E8500A;
+        border: none;
+        border-radius: 8px;
+        color: #fff;
+        font-size: .8rem;
+        font-weight: 600;
+        text-align: center;
+        text-decoration: none;
+        transition: background .15s;
+    }
+
+        .btn-commander:hover {
+            background: #C23E06;
+            color: #fff;
+        }
+
+    /* Filtres et compteur restent inchangés */
+</style>
+
+<div class="container-fluid px-3">
+
+    <div class="d-flex justify-content-between align-items-center mb-3 mt-2">
+        <div>
+            <h3 class="fw-bold mb-0">🛵 Trouver un livreur</h3>
+            <p class="text-muted small mb-0">Mauritanie — livraison rapide et fiable</p>
+        </div>
+    </div>
+
+    @* {{-- Filtres --}} *@
+    <div class="filtres-bar">
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-md-3 col-6">
+                <label class="form-label small fw-semibold mb-1">📍 Ville</label>
+                <select name="ville" class="form-select form-select-sm">
+                    <option value="">Toutes les villes</option>
+                    @foreach (var ville in new[] { "Nouakchott", "Nouadhibou", "Kiffa", "Kaédi", "Rosso", "Zouerate", "Atar", "Tidjikja" })
+                    {
+                        <option value="@ville" selected="@(Model.Ville == ville)">@ville</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3 col-6">
+                <label class="form-label small fw-semibold mb-1">🚗 Véhicule</label>
+                <select name="typeVehicule" class="form-select form-select-sm">
+                    <option value="">Tous</option>
+                    @foreach (var v in new[] { "Moto", "Voiture", "Vélo", "À pied" })
+                    {
+                        <option value="@v" selected="@(Model.TypeVehicule == v)">@v</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3 col-6">
+                <label class="form-label small fw-semibold mb-1">🟢 Statut</label>
+                <select name="statut" class="form-select form-select-sm">
+                    <option value="">Tous</option>
+                    <option value="0" selected="@(Model.Statut == AppLivraison.Models.StatutLivreur.EnLigne)">✅ Disponible</option>
+                    <option value="1" selected="@(Model.Statut == AppLivraison.Models.StatutLivreur.HorsLigne)">🟡 Occupé</option>
+                </select>
+            </div>
+            <div class="col-md-3 col-6">
+                <button type="submit" class="btn btn-dark btn-sm w-100">
+                    <i class="bi bi-search"></i> Filtrer
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="results-count">
+        <strong>@Model.Livreurs.Count</strong> livreur(s) trouvé(s)
+        @if (!string.IsNullOrEmpty(Model.Ville))
+        {
+            <span> · @Model.Ville</span>
+        }
+        @if (!string.IsNullOrEmpty(Model.TypeVehicule))
+        {
+            <span> · @Model.TypeVehicule</span>
+        }
+    </div>
+
+    @if (!Model.Livreurs.Any())
+    {
+        <div class="alert alert-info mt-3">
+            <i class="bi bi-info-circle"></i> Aucun livreur trouvé avec ces critères.
+        </div>
+    }
+    else
+    {
+        <div class="livreur-grid">
+            @foreach (var livreur in Model.Livreurs)
+            {
+                <div class="livreur-card">
+
+                    @* {{-- Photo --}} *@
+                    <div class="card-photo">
+                        @if (!string.IsNullOrEmpty(livreur.PhotoUrl))
+                        {
+                            <img src="@livreur.PhotoUrl" alt="@livreur.NomComplet" />
+                        }
+                        else
+                        {
+                            @* Avatar avec initiales *@
+                            <div class="avatar-initiales">
+                                @(livreur.NomComplet.Length >= 2
+                                                    ? livreur.NomComplet.Substring(0, 1).ToUpper() + livreur.NomComplet.Split(' ').LastOrDefault()?.Substring(0, 1).ToUpper()
+                                                    : livreur.NomComplet.Substring(0, 1).ToUpper())
+                            </div>
+                        }
+
+                    <span class="statut-pill @(livreur.Statut == AppLivraison.Models.StatutLivreur.EnLigne ? "disponible" : livreur.Statut == AppLivraison.Models.StatutLivreur.HorsLigne ? "occupe" : "horsligne")">
+                        @(livreur.Statut == AppLivraison.Models.StatutLivreur.EnLigne ? "● Disponible" :
+                                            livreur.Statut == AppLivraison.Models.StatutLivreur.HorsLigne ? "● Occupé" : "● Hors ligne")
+                        </span>
+
+                        @if (livreur.EstVerifie)
+                        {
+                            <span class="badge-verifie">✔ Vérifié</span>
+                        }
+                </div>
+
+@*                 {{-- Corps --}}
+ *@                <div class="card-body-custom">
+                    <div class="card-nom">@livreur.NomComplet</div>
+                    <div class="card-zone">
+                        <i class="bi bi-geo-alt-fill text-danger"></i>
+                        @livreur.Ville @(livreur.Zone != null ? "· " + livreur.Zone : "")
+                    </div>
+
+                    <div class="card-infos">
+                        <span class="info-pill">
+                            @(livreur.TypeVehicule == "Moto" ? "🏍️" :
+                                                    livreur.TypeVehicule == "Voiture" ? "🚗" :
+                                                    livreur.TypeVehicule == "Vélo" ? "🚲" : "🚶")
+                                @livreur.TypeVehicule
+                            </span>
+                            <span class="info-pill">
+                                💰 @livreur.TarifBase MRU
+                            </span>
+                        </div>
+
+                        <div class="card-note">
+                            <span class="etoiles">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    @(i <= livreur.NoteMoyenne ? "★" : "☆")
+                                }
+                            </span>
+                            <span class="note-val">@livreur.NoteMoyenne.ToString("0.0")</span>
+                            <span class="note-nb">(@livreur.NombreEvaluations avis)</span>
+                        </div>
+
+                        <div class="card-actions">
+                            <a asp-controller="Livreur" asp-action="Profil" asp-route-id="@livreur.Id" class="btn-profil">
+                                <i class="bi bi-person"></i> Profil
+                            </a>
+
+                            @if (!string.IsNullOrEmpty(livreur.WhatsApp))
+                            {
+                                <a href="https://wa.me/@livreur.WhatsApp" target="_blank" class="btn-whatsapp">
+                                    <i class="bi bi-whatsapp"></i>
+                                </a>
+                            }
+
+                            <a asp-controller="Livraison" asp-action="Demander" asp-route-livreurId="@livreur.Id" class="btn-commander">
+                                Commander
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            }
+        </div>
+    }
+
+</div>

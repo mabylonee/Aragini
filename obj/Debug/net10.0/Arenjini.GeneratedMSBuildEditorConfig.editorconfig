@@ -1,0 +1,131 @@
+is_global = true
+build_property.TargetFramework = net10.0
+build_property.TargetFramework = net10.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v10.0
+build_property.RootNamespace = Arenjini
+build_property.RootNamespace = Arenjini
+build_property.ProjectDir = C:\Users\mabyb\OneDrive - Cegep de Granby\Documents\S4\Idée_Perso\Arenjini\Arenjini\Arenjini\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 9.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\mabyb\OneDrive - Cegep de Granby\Documents\S4\Idée_Perso\Arenjini\Arenjini\Arenjini
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 10.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Areas/Identity/Pages/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Areas/Identity/Pages/Account/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcQWNjb3VudFxfVmlld0ltcG9ydHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Areas/Identity/Pages/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcX1ZhbGlkYXRpb25TY3JpcHRzUGFydGlhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Areas/Identity/Pages/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Areas/Identity/Pages/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSWRlbnRpdHlcUGFnZXNcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Views/Admin/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Views/Livraison/Demander.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGl2cmFpc29uXERlbWFuZGVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Views/Livraison/Evaluer.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGl2cmFpc29uXEV2YWx1ZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Views/Livraison/MesCommandes.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGl2cmFpc29uXE1lc0NvbW1hbmRlcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Views/Livraison/MesLivraisons.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGl2cmFpc29uXE1lc0xpdnJhaXNvbnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Views/Livreur/Inscription.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGl2cmV1clxJbnNjcmlwdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Views/Livreur/Liste.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGl2cmV1clxMaXN0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Views/Livreur/MesDisponibilites.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGl2cmV1clxNZXNEaXNwb25pYmlsaXRlcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Views/Livreur/MonProfil.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGl2cmV1clxNb25Qcm9maWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Views/Livreur/Profil.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGl2cmV1clxQcm9maWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Views/Shared/MesCommandes.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXE1lc0NvbW1hbmRlcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Views/Shared/MesLivraisons.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXE1lc0xpdnJhaXNvbnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Views/Shared/_LoginPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Mb2dpblBhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/mabyb/OneDrive - Cegep de Granby/Documents/S4/Idée_Perso/Arenjini/Arenjini/Arenjini/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-cg2zk2e55u

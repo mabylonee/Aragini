@@ -1,0 +1,680 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Arenjini</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Arenjini.styles.css" asp-append-version="true" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+    <style>
+        @@keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(0.8);
+            }
+        }
+
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @@keyframes slideIn {
+            from {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @@keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+        }
+
+        :root {
+            --brand: #E8500A;
+            --brand-dark: #C23E06;
+            --dark: #0F0F0F;
+            --mid: #2A2A2A;
+            --surface: #FAFAFA;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--surface);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: var(--dark);
+            padding: 0 2rem;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--brand);
+        }
+
+        .navbar-brand {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            letter-spacing: -0.5px;
+        }
+
+            .navbar-brand span {
+                color: var(--brand);
+            }
+
+            .navbar-brand .dot {
+                width: 8px;
+                height: 8px;
+                background: var(--brand);
+                border-radius: 50%;
+                display: inline-block;
+                animation: pulse 2s infinite;
+            }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: .25rem;
+            list-style: none;
+        }
+
+            .nav-links a {
+                color: #ccc;
+                text-decoration: none;
+                font-size: .875rem;
+                font-weight: 500;
+                padding: .4rem .75rem;
+                border-radius: 6px;
+                transition: all .2s;
+                display: flex;
+                align-items: center;
+                gap: .4rem;
+                white-space: nowrap;
+            }
+
+                .nav-links a:hover {
+                    color: #fff;
+                    background: var(--mid);
+                }
+
+        .role-badge {
+            font-size: .65rem;
+            font-weight: 700;
+            padding: .15rem .5rem;
+            border-radius: 99px;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+        }
+
+            .role-badge.livreur {
+                background: var(--brand);
+                color: #fff;
+            }
+
+            .role-badge.utilisateur {
+                background: #2563eb;
+                color: #fff;
+            }
+
+            .role-badge.admin {
+                background: #7c3aed;
+                color: #fff;
+            }
+
+        .online-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 0 2px rgba(34,197,94,.3);
+            animation: pulse 2s infinite;
+        }
+
+        .nav-sep {
+            width: 1px;
+            height: 24px;
+            background: #333;
+            margin: 0 .5rem;
+        }
+
+        .btn-nav {
+            background: var(--brand) !important;
+            color: #fff !important;
+            font-weight: 600 !important;
+            padding: .45rem 1rem !important;
+            border-radius: 8px !important;
+        }
+
+            .btn-nav:hover {
+                background: var(--brand-dark) !important;
+            }
+
+        .btn-nav-outline {
+            border: 1px solid #444 !important;
+            color: #ccc !important;
+            padding: .4rem .9rem !important;
+            border-radius: 8px !important;
+        }
+
+            .btn-nav-outline:hover {
+                border-color: #666 !important;
+                background: var(--mid) !important;
+            }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: .5rem;
+        }
+
+            .hamburger span {
+                display: block;
+                width: 22px;
+                height: 2px;
+                background: #fff;
+                border-radius: 2px;
+            }
+
+        .user-menu {
+            position: relative;
+        }
+
+        .user-trigger {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            cursor: pointer;
+            color: #ccc;
+            font-size: .875rem;
+            padding: .4rem .75rem;
+            border-radius: 6px;
+            transition: background .2s;
+            user-select: none;
+        }
+
+            .user-trigger:hover, .user-trigger.active {
+                background: var(--mid);
+                color: #fff;
+            }
+
+        .user-avatar {
+            width: 30px;
+            height: 30px;
+            background: var(--brand);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .75rem;
+            font-weight: 700;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .user-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            background: var(--mid);
+            border: 1px solid #444;
+            border-radius: 10px;
+            min-width: 210px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(0,0,0,.5);
+            z-index: 2000;
+        }
+
+            .user-dropdown.open {
+                display: block;
+                animation: fadeIn .15s ease;
+            }
+
+            .user-dropdown a {
+                display: flex;
+                align-items: center;
+                gap: .6rem;
+                padding: .7rem 1rem;
+                color: #ccc;
+                text-decoration: none;
+                font-size: .875rem;
+                transition: background .15s;
+            }
+
+                .user-dropdown a:hover {
+                    background: #333;
+                    color: #fff;
+                }
+
+        .dropdown-sep {
+            height: 1px;
+            background: #3a3a3a;
+            margin: .2rem 0;
+        }
+
+        .btn-logout {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            width: 100%;
+            padding: .7rem 1rem;
+            background: none;
+            border: none;
+            color: #f87171;
+            font-size: .875rem;
+            cursor: pointer;
+            transition: background .15s;
+            text-align: left;
+            font-family: inherit;
+        }
+
+            .btn-logout:hover {
+                background: rgba(248,113,113,.1);
+            }
+
+        /* ⭐ Notifications */
+        #notif-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: .75rem;
+            max-width: 360px;
+        }
+
+        .notif-toast {
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 8px 32px rgba(0,0,0,.15);
+            border-left: 4px solid var(--brand);
+            padding: 1rem 1.25rem;
+            animation: slideIn .3s ease;
+            cursor: pointer;
+        }
+
+            .notif-toast.hide {
+                animation: slideOut .3s ease forwards;
+            }
+
+        .notif-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: .5rem;
+        }
+
+        .notif-title {
+            font-weight: 700;
+            font-size: .9rem;
+            color: var(--brand);
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+        }
+
+        .notif-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #94a3b8;
+            font-size: 1rem;
+            padding: 0;
+        }
+
+        .notif-body {
+            font-size: .82rem;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+            .notif-body strong {
+                color: #0f172a;
+            }
+
+        .notif-action {
+            display: inline-block;
+            margin-top: .6rem;
+            background: var(--brand);
+            color: #fff;
+            padding: .3rem .8rem;
+            border-radius: 6px;
+            font-size: .78rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+            .notif-action:hover {
+                background: var(--brand-dark);
+                color: #fff;
+            }
+
+        @@media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: var(--dark);
+                flex-direction: column;
+                padding: 1rem;
+                border-bottom: 2px solid var(--brand);
+                gap: .25rem;
+                z-index: 999;
+            }
+
+                .nav-links.open {
+                    display: flex;
+                }
+
+                .nav-links a {
+                    width: 100%;
+                }
+
+            .nav-sep {
+                display: none;
+            }
+
+            .user-dropdown {
+                position: static;
+                box-shadow: none;
+                border: none;
+                background: #1a1a1a;
+                border-radius: 6px;
+                margin-top: .5rem;
+            }
+
+            #notif-container {
+                right: 10px;
+                left: 10px;
+                max-width: none;
+            }
+        }
+
+        .page-content {
+            padding: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="notif-container"></div>
+
+    <nav class="navbar">
+        <a asp-controller="Home" asp-action="Index" class="navbar-brand">
+            <span class="dot"></span>Ara<span>jini</span>
+        </a>
+
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+
+            <li>
+                <a asp-controller="Livreur" asp-action="Liste">
+                    <i class="bi bi-grid-3x3-gap"></i> Livreurs
+                </a>
+            </li>
+
+            @if (!SignInManager.IsSignedIn(User))
+            {
+                <li><div class="nav-sep"></div></li>
+                <li><a asp-controller="Livreur" asp-action="Inscription"><i class="bi bi-person-plus"></i> Devenir livreur</a></li>
+                <li><a asp-area="Identity" asp-page="/Account/Login" class="btn-nav-outline"><i class="bi bi-box-arrow-in-right"></i> Connexion</a></li>
+                <li><a asp-area="Identity" asp-page="/Account/Register" class="btn-nav"><i class="bi bi-person-check"></i> S'inscrire</a></li>
+            }
+            else if (User.IsInRole("Livreur"))
+            {
+                <li><div class="nav-sep"></div></li>
+                <li><a asp-controller="Livraison" asp-action="MesCommandes"><i class="bi bi-box-seam"></i> Mes commandes</a></li>
+                <li><a asp-controller="Livreur" asp-action="MesDisponibilites"><i class="bi bi-calendar-check"></i> Disponibilités</a></li>
+                <li><div class="nav-sep"></div></li>
+                <li class="user-menu">
+                    <div class="user-trigger" onclick="toggleDropdown('dropdownLivreur')">
+                        <div class="user-avatar">@((User.Identity!.Name?.Substring(0, 1).ToUpper()) ?? "L")</div>
+                        <span>@User.Identity!.Name?.Split('@')[0]</span>
+                        <span class="online-dot" title="En ligne"></span>
+                        <span class="role-badge livreur">Livreur</span>
+                        <i class="bi bi-chevron-down" style="font-size:.7rem"></i>
+                    </div>
+                    <div class="user-dropdown" id="dropdownLivreur">
+                        <a asp-controller="Livreur" asp-action="MonProfil"><i class="bi bi-person-gear"></i> Mon profil</a>
+                        <a asp-controller="Livreur" asp-action="MesDisponibilites"><i class="bi bi-clock"></i> Mes disponibilités</a>
+                        <a asp-controller="Livraison" asp-action="MesCommandes"><i class="bi bi-box-seam"></i> Mes commandes</a>
+                        <div class="dropdown-sep"></div>
+                        <form asp-controller="Compte" asp-action="Logout" method="post">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn-logout"><i class="bi bi-box-arrow-left"></i> Déconnexion</button>
+                        </form>
+                    </div>
+                </li>
+            }
+            else if (User.IsInRole("Admin"))
+            {
+                <li><div class="nav-sep"></div></li>
+                <li><a asp-controller="Admin" asp-action="Index"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+                <li><div class="nav-sep"></div></li>
+                <li class="user-menu">
+                    <div class="user-trigger" onclick="toggleDropdown('dropdownAdmin')">
+                        <div class="user-avatar" style="background:#7c3aed">A</div>
+                        <span>Admin</span>
+                        <span class="role-badge admin">Admin</span>
+                        <i class="bi bi-chevron-down" style="font-size:.7rem"></i>
+                    </div>
+                    <div class="user-dropdown" id="dropdownAdmin">
+                        <form asp-controller="Compte" asp-action="Logout" method="post">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn-logout"><i class="bi bi-box-arrow-left"></i> Déconnexion</button>
+                        </form>
+                    </div>
+                </li>
+            }
+            else
+            {
+                <li><div class="nav-sep"></div></li>
+                <li><a asp-controller="Livraison" asp-action="Demander" class="btn-nav"><i class="bi bi-plus-circle"></i> Commander</a></li>
+                <li><a asp-controller="Livraison" asp-action="MesLivraisons"><i class="bi bi-clock-history"></i> Mes livraisons</a></li>
+                <li><div class="nav-sep"></div></li>
+                <li class="user-menu">
+                    <div class="user-trigger" onclick="toggleDropdown('dropdownClient')">
+                        <div class="user-avatar" style="background:#2563eb">@((User.Identity!.Name?.Substring(0, 1).ToUpper()) ?? "U")</div>
+                        <span>@User.Identity!.Name?.Split('@')[0]</span>
+                        <span class="role-badge utilisateur">Client</span>
+                        <i class="bi bi-chevron-down" style="font-size:.7rem"></i>
+                    </div>
+                    <div class="user-dropdown" id="dropdownClient">
+                        <a asp-controller="Livraison" asp-action="MesLivraisons"><i class="bi bi-clock-history"></i> Mes livraisons</a>
+                        <div class="dropdown-sep"></div>
+                        <form asp-controller="Compte" asp-action="Logout" method="post">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn-logout"><i class="bi bi-box-arrow-left"></i> Déconnexion</button>
+                        </form>
+                    </div>
+                </li>
+            }
+
+        </ul>
+    </nav>
+
+    <div class="page-content">
+        @RenderBody()
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+    @if (SignInManager.IsSignedIn(User) && User.IsInRole("Livreur"))
+    {
+        <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.0/dist/browser/signalr.min.js"></script>
+        <script>
+            // ⭐ Son de notification — fichier dans wwwroot/sounds/notification.mp3
+            // Télécharge un son sur mixkit.co et place-le dans wwwroot/sounds/
+            const notifAudio = new Audio('/sounds/notification.wav');
+            notifAudio.volume = 0.8;
+
+            // Pré-charge le son dès que l'utilisateur interagit avec la page
+            // (nécessaire car les navigateurs bloquent l'audio automatique)
+            document.addEventListener('click', function() {
+                notifAudio.load();
+            }, { once: true });
+
+            const connection = new signalR.HubConnectionBuilder()
+                .withUrl("/hubs/livreur")
+                .withAutomaticReconnect([0, 2000, 5000, 10000, 30000])
+                .configureLogging(signalR.LogLevel.Warning)
+                .build();
+
+            // ⭐ Reçoit une nouvelle commande
+            connection.on("NouvelleCommande", function(commande) {
+                // Joue le son
+                notifAudio.currentTime = 0;
+                notifAudio.play().catch(() => {
+                    // Navigateur bloque l'audio → on joue au prochain clic
+                    document.addEventListener('click', () => notifAudio.play(), { once: true });
+                });
+
+                // Affiche le toast
+                afficherNotification(commande);
+            });
+
+            function afficherNotification(commande) {
+                const container = document.getElementById('notif-container');
+
+                const toast = document.createElement('div');
+                toast.className = 'notif-toast';
+                toast.innerHTML = `
+                    <div class="notif-header">
+                        <div class="notif-title">
+                            <i class="bi bi-box-seam-fill"></i>
+                            Nouvelle commande !
+                        </div>
+                        <button class="notif-close" onclick="fermerNotif(this.closest('.notif-toast'))">✕</button>
+                    </div>
+                    <div class="notif-body">
+                        <strong>Client :</strong> ${commande.client}<br>
+                        <strong>De :</strong> ${commande.adresseDepart}<br>
+                        <strong>À :</strong> ${commande.adresseArrivee}<br>
+                        <strong>Type :</strong> ${commande.type} · ${commande.modePaiement}
+                        <br>
+                        <a href="/Livraison/MesCommandes" class="notif-action">
+                            Voir la commande →
+                        </a>
+                    </div>
+                `;
+
+                container.appendChild(toast);
+
+                // Ferme automatiquement après 15 secondes
+                setTimeout(() => fermerNotif(toast), 15000);
+            }
+
+            function fermerNotif(toast) {
+                if (!toast) return;
+                toast.classList.add('hide');
+                setTimeout(() => toast.remove(), 300);
+            }
+
+            async function startConnection() {
+                try {
+                    await connection.start();
+                    console.log("SignalR connecté");
+                } catch (err) {
+                    setTimeout(startConnection, 5000);
+                }
+            }
+
+            connection.onclose(async () => await startConnection());
+            startConnection();
+        </script>
+    }
+
+    <script>
+        function toggleDropdown(id) {
+            const dropdown = document.getElementById(id);
+            const isOpen = dropdown.classList.contains('open');
+            document.querySelectorAll('.user-dropdown').forEach(d => d.classList.remove('open'));
+            document.querySelectorAll('.user-trigger').forEach(t => t.classList.remove('active'));
+            if (!isOpen) {
+                dropdown.classList.add('open');
+                dropdown.previousElementSibling.classList.add('active');
+            }
+        }
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.user-menu')) {
+                document.querySelectorAll('.user-dropdown').forEach(d => d.classList.remove('open'));
+                document.querySelectorAll('.user-trigger').forEach(t => t.classList.remove('active'));
+            }
+        });
+
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('open');
+        }
+    </script>
+
+</body>
+</html>

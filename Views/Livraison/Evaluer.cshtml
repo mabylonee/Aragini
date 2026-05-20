@@ -1,0 +1,66 @@
+@* ── Evaluer.cshtml ───────────────────────────────────────────── *@
+@model AppLivraison.ViewModels.EvaluerLivraisonViewModel
+
+@{
+    ViewData["Title"] = "Évaluer le livreur";
+}
+
+<div class="container py-4" style="max-width:500px">
+    <h3 class="mb-4 fw-bold">⭐ Évaluer le livreur</h3>
+
+    <div class="card shadow-sm border-0 p-4">
+        <form asp-action="Evaluer" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="LivraisonId" />
+            <input type="hidden" asp-for="LivreurId" />
+
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Note (1 à 5 étoiles)</label>
+                <div class="d-flex gap-3 fs-2" id="etoiles">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <span class="etoile text-warning" data-valeur="@i"
+                              style="cursor:pointer;" title="@i étoile(s)">☆</span>
+                    }
+                </div>
+                <input type="hidden" asp-for="Note" id="noteValeur" />
+                <span asp-validation-for="Note" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Commentaire" class="form-label fw-semibold"></label>
+                <textarea asp-for="Commentaire" class="form-control" rows="4"
+                          placeholder="Partagez votre expérience..."></textarea>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-warning flex-fill fw-bold">Envoyer l'évaluation</button>
+                <a asp-action="MesLivraisons" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        const etoiles = document.querySelectorAll('.etoile');
+        const noteInput = document.getElementById('noteValeur');
+
+        etoiles.forEach(e => {
+            e.addEventListener('click', () => {
+                const val = parseInt(e.dataset.valeur);
+                noteInput.value = val;
+                etoiles.forEach((s, i) => s.textContent = i < val ? '★' : '☆');
+            });
+            e.addEventListener('mouseover', () => {
+                const val = parseInt(e.dataset.valeur);
+                etoiles.forEach((s, i) => s.textContent = i < val ? '★' : '☆');
+            });
+            e.addEventListener('mouseout', () => {
+                const current = parseInt(noteInput.value) || 0;
+                etoiles.forEach((s, i) => s.textContent = i < current ? '★' : '☆');
+            });
+        });
+    </script>
+}

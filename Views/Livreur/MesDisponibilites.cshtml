@@ -1,0 +1,95 @@
+@model List<AppLivraison.ViewModels.DisponibiliteViewModel>
+
+@{
+    ViewData["Title"] = "Mes disponibilités";
+    var jours = new[] { "Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi" };
+}
+
+<div class="container py-4" style="max-width:700px">
+    <h3 class="mb-4 fw-bold">📅 Mes disponibilités</h3>
+
+    @if (TempData["Succes"] != null)
+    {
+        <div class="alert alert-success">@TempData["Succes"]</div>
+    }
+
+    @* Liste des disponibilités existantes *@
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            @if (!Model.Any())
+            {
+                <p class="text-muted">Vous n'avez pas encore ajouté de disponibilité.</p>
+            }
+            else
+            {
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Jour</th>
+                            <th>Début</th>
+                            <th>Fin</th>
+                            <th>Statut</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var dispo in Model)
+                        {
+                            <tr>
+                                <td>@dispo.NomJour</td>
+                                <td>@dispo.HeureDebut.ToString(@"hh\:mm")</td>
+                                <td>@dispo.HeureFin.ToString(@"hh\:mm")</td>
+                                <td>
+                                    <span class="badge @(dispo.EstActif ? "bg-success" : "bg-secondary")">
+                                        @(dispo.EstActif ? "Actif" : "Inactif")
+                                    </span>
+                                </td>
+                                <td>
+                                    <form asp-action="SupprimerDisponibilite" method="post"
+                                          onsubmit="return confirm('Supprimer cette disponibilité ?')">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@dispo.Id" />
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+
+    @* Ajouter une disponibilité *@
+    <div class="card shadow-sm border-0 p-4">
+        <h5 class="fw-bold mb-3">➕ Ajouter une disponibilité</h5>
+        <form asp-action="AjouterDisponibilite" method="post">
+            @Html.AntiForgeryToken()
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Jour</label>
+                    <select name="JourSemaine" class="form-select">
+                        @for (int i = 0; i < jours.Length; i++)
+                        {
+                            <option value="@i">@jours[i]</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Heure début</label>
+                    <input type="time" name="HeureDebut" class="form-control" value="08:00" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Heure fin</label>
+                    <input type="time" name="HeureFin" class="form-control" value="18:00" />
+                </div>
+            </div>
+            <div class="mt-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Ajouter</button>
+                <a asp-action="MonProfil" class="btn btn-outline-secondary">← Retour</a>
+            </div>
+        </form>
+    </div>
+</div>

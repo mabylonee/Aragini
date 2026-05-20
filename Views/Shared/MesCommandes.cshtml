@@ -1,0 +1,84 @@
+@* ── MesCommandes.cshtml (vue livreur) ───────────────────────── *@
+@model List<AppLivraison.ViewModels.DetailLivraisonViewModel>
+
+@{
+    ViewData["Title"] = "Mes commandes";
+}
+
+<div class="container py-4">
+    <h3 class="mb-4 fw-bold">📦 Commandes disponibles & mes livraisons</h3>
+
+    @if (TempData["Succes"] != null) { <div class="alert alert-success">@TempData["Succes"]</div> }
+    @if (TempData["Erreur"] != null) { <div class="alert alert-danger">@TempData["Erreur"]</div> }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">Aucune commande pour le moment.</div>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var l in Model)
+            {
+                <div class="col-12">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="fw-bold mb-1">
+                                        <i class="bi bi-geo-alt text-danger"></i> @l.AdresseDepart
+                                        → <i class="bi bi-geo-alt-fill text-success"></i> @l.AdresseArrivee
+                                    </h6>
+                                    <small class="text-muted">
+                                        @l.DateDemande.ToString("dd/MM/yyyy HH:mm") ·
+                                        @l.Type · @l.ModePaiement
+                                    </small>
+                                    @if (!string.IsNullOrEmpty(l.NomUtilisateur))
+                                    {
+                                        <div><small><i class="bi bi-person"></i> Client : <strong>@l.NomUtilisateur</strong></small></div>
+                                    }
+                                </div>
+                                <span class="badge fs-6
+                                    @(l.Statut == AppLivraison.Models.StatutLivraison.Livree ? "bg-success" :
+                                      l.Statut == AppLivraison.Models.StatutLivraison.EnCours ? "bg-primary" :
+                                      l.Statut == AppLivraison.Models.StatutLivraison.Acceptee ? "bg-info" :
+                                      l.Statut == AppLivraison.Models.StatutLivraison.Annulee ? "bg-danger" : "bg-secondary")">
+                                    @l.Statut
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="card-footer bg-white border-0 d-flex gap-2 flex-wrap">
+                            <a asp-action="Detail" asp-route-id="@l.Id" class="btn btn-outline-secondary btn-sm">Détail</a>
+
+                            @if (l.Statut == AppLivraison.Models.StatutLivraison.EnAttente)
+                            {
+                                <form asp-action="ChangerStatut" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@l.Id" />
+                                    <button name="statut" value="1" class="btn btn-info btn-sm">✅ Accepter</button>
+                                </form>
+                            }
+                            @if (l.Statut == AppLivraison.Models.StatutLivraison.Acceptee)
+                            {
+                                <form asp-action="ChangerStatut" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@l.Id" />
+                                    <button name="statut" value="2" class="btn btn-primary btn-sm">🚴 En cours</button>
+                                </form>
+                            }
+                            @if (l.Statut == AppLivraison.Models.StatutLivraison.EnCours)
+                            {
+                                <form asp-action="ChangerStatut" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@l.Id" />
+                                    <button name="statut" value="3" class="btn btn-success btn-sm">✔ Livré</button>
+                                </form>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

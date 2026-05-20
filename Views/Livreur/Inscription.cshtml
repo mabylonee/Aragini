@@ -1,0 +1,96 @@
+@model AppLivraison.ViewModels.InscriptionLivreurViewModel
+
+@{
+    ViewData["Title"] = "Devenir livreur";
+}
+
+<div class="container py-4" style="max-width:650px">
+    <h3 class="mb-4 fw-bold">🛵 Devenir livreur</h3>
+
+    @if (TempData["Succes"] != null)
+    {
+        <div class="alert alert-success">@TempData["Succes"]</div>
+    }
+
+    <div class="card shadow-sm border-0 p-4">
+        <form asp-action="Inscription" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="row g-3">
+                <div class="col-6">
+                    <label asp-for="Nom" class="form-label fw-semibold"></label>
+                    <input asp-for="Nom" class="form-control" />
+                    <span asp-validation-for="Nom" class="text-danger small"></span>
+                </div>
+                <div class="col-6">
+                    <label asp-for="Prenom" class="form-label fw-semibold"></label>
+                    <input asp-for="Prenom" class="form-control" />
+                    <span asp-validation-for="Prenom" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Email" class="form-label fw-semibold"></label>
+                    <input asp-for="Email" class="form-control" type="email" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+                <div class="col-6">
+                    <label asp-for="MotDePasse" class="form-label fw-semibold"></label>
+                    <input asp-for="MotDePasse" class="form-control" type="password" />
+                    <span asp-validation-for="MotDePasse" class="text-danger small"></span>
+                </div>
+                <div class="col-6">
+                    <label asp-for="ConfirmerMotDePasse" class="form-label fw-semibold"></label>
+                    <input asp-for="ConfirmerMotDePasse" class="form-control" type="password" />
+                    <span asp-validation-for="ConfirmerMotDePasse" class="text-danger small"></span>
+                </div>
+                <div class="col-6">
+                    <label asp-for="Telephone" class="form-label fw-semibold"></label>
+                    <input asp-for="Telephone" class="form-control" placeholder="ex: 22 00 00 00" />
+                    <span asp-validation-for="Telephone" class="text-danger small"></span>
+                </div>
+                <div class="col-6">
+                    <label asp-for="WhatsApp" class="form-label fw-semibold"></label>
+                    <input asp-for="WhatsApp" class="form-control" placeholder="ex: 22200000000" />
+                    <small class="text-muted">Format international sans +</small>
+                </div>
+                <div class="col-6">
+                    <label asp-for="Ville" class="form-label fw-semibold"></label>
+                    <select asp-for="Ville" class="form-select">
+                        @foreach (var v in new[] { "Nouakchott","Nouadhibou","Kiffa","Kaédi","Rosso","Zouerate","Atar","Tidjikja" })
+                        {
+                            <option value="@v">@v</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-6">
+                    <label asp-for="Zone" class="form-label fw-semibold"></label>
+                    <input asp-for="Zone" class="form-control" placeholder="ex: Tevragh Zeina" />
+                </div>
+                <div class="col-6">
+                    <label asp-for="TypeVehicule" class="form-label fw-semibold"></label>
+                    <select asp-for="TypeVehicule" class="form-select">
+                        <option value="Moto">🏍️ Moto</option>
+                        <option value="Voiture">🚗 Voiture</option>
+                        <option value="Vélo">🚲 Vélo</option>
+                        <option value="À pied">🚶 À pied</option>
+                    </select>
+                </div>
+                <div class="col-6">
+                    <label asp-for="TarifBase" class="form-label fw-semibold"></label>
+                    <div class="input-group">
+                        <input asp-for="TarifBase" class="form-control" type="number" min="0" />
+                        <span class="input-group-text">MRU</span>
+                    </div>
+                    <span asp-validation-for="TarifBase" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="mt-4 d-grid">
+                <button type="submit" class="btn btn-primary btn-lg">S'inscrire comme livreur</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
